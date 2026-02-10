@@ -1,0 +1,121 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="admin" translate="label" sortOrder="1000" showInDefault="1" showInWebsite="1" showInStore="1">
+            <group id="hryvinskyi_admin_branding" translate="label" type="text" sortOrder="500"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Admin Branding</label>
+
+                <field id="enabled" translate="label comment" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enabled</label>
+                    <comment><![CDATA[Enable or disable admin branding.]]></comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+
+                <!-- Login Logo -->
+                <field id="login_logo_enabled" translate="label comment" type="select" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Replace Admin Login Logo</label>
+                    <comment><![CDATA[Replace the Magento logo on the admin login page.]]></comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+
+                <field id="login_logo" translate="label comment" type="image" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Admin Login Logo</label>
+                    <comment><![CDATA[Upload a SVG, PNG, JPG or GIF file. Recommended size: 288x100px.]]></comment>
+                    <backend_model>Hryvinskyi\AdminBranding\Model\Config\Backend\Image</backend_model>
+                    <base_url type="media" scope_info="1">hryvinskyi_admin_branding</base_url>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+
+                <!-- Menu Logo -->
+                <field id="menu_logo_enabled" translate="label comment" type="select" sortOrder="40"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Replace Admin Menu Logo</label>
+                    <comment><![CDATA[Replace the Magento logo on top of the admin navigation.]]></comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+
+                <field id="menu_logo" translate="label comment" type="image" sortOrder="50"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Admin Menu Logo</label>
+                    <comment><![CDATA[Upload a SVG, PNG, JPG or GIF file. Recommended size: 35x41px.]]></comment>
+                    <backend_model>Hryvinskyi\AdminBranding\Model\Config\Backend\Image</backend_model>
+                    <base_url type="media" scope_info="1">hryvinskyi_admin_branding</base_url>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+
+                <!-- Additional Text -->
+                <field id="additional_text_enabled" translate="label comment" type="select" sortOrder="60"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable Additional Text</label>
+                    <comment><![CDATA[Display additional text underneath the <strong>Sign In</strong> button on the admin login page.]]></comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+
+                <field id="additional_text" translate="label comment" type="textarea" sortOrder="70"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Additional Text</label>
+                    <comment><![CDATA[HTML supported.]]></comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+
+                <!-- Demo Credentials -->
+                <field id="demo_credentials_enabled" translate="label comment" type="select" sortOrder="80"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show Demo Credentials</label>
+                    <comment><![CDATA[Display demo login credentials on the admin login page with auto-fill button.]]></comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+
+                <field id="demo_login" translate="label comment" type="text" sortOrder="90"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Demo Username</label>
+                    <comment><![CDATA[The demo admin username to display on the login page.]]></comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                        <field id="demo_credentials_enabled">1</field>
+                    </depends>
+                </field>
+
+                <field id="demo_password" translate="label comment" type="text" sortOrder="100"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Demo Password</label>
+                    <comment><![CDATA[The demo admin password to display on the login page.]]></comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                        <field id="demo_credentials_enabled">1</field>
+                    </depends>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

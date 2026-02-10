@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <admin>
+            <hryvinskyi_admin_branding>
+                <enabled>0</enabled>
+                <login_logo_enabled>0</login_logo_enabled>
+                <login_logo/>
+                <menu_logo_enabled>0</menu_logo_enabled>
+                <menu_logo/>
+                <additional_text_enabled>0</additional_text_enabled>
+                <additional_text><![CDATA[Implemented by <a href="https://www.yourcompany.tld">Your Company Ltd.</a>]]></additional_text>
+                <demo_credentials_enabled>0</demo_credentials_enabled>
+                <demo_login>admin</demo_login>
+                <demo_password>admin123</demo_password>
+            </hryvinskyi_admin_branding>
+        </admin>
+    </default>
+</config>

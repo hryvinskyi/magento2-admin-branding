@@ -1,0 +1,87 @@
+<?php
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+
+/**
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ * @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer
+ * @var \Hryvinskyi\AdminBranding\ViewModel\LoginBranding $viewModel
+ */
+$viewModel = $block->getData('view_model');
+?>
+<?php if ($viewModel->isDemoCredentialsEnabled()): ?>
+    <?php
+    $demoLogin = $viewModel->getDemoLogin();
+    $demoPassword = $viewModel->getDemoPassword();
+    ?>
+    <div class="hryvinskyi-branding-credentials" id="hryvinskyi-demo-credentials">
+        <div class="hryvinskyi-branding-credentials__title">
+            <?= $block->escapeHtml(__('Demo Credentials')) ?>
+        </div>
+        <div class="hryvinskyi-branding-credentials__row">
+            <span class="hryvinskyi-branding-credentials__label">
+                <?= $block->escapeHtml(__('Username:')) ?>
+            </span>
+            <span class="hryvinskyi-branding-credentials__value">
+                <?= $block->escapeHtml($demoLogin) ?>
+            </span>
+        </div>
+        <div class="hryvinskyi-branding-credentials__row">
+            <span class="hryvinskyi-branding-credentials__label">
+                <?= $block->escapeHtml(__('Password:')) ?>
+            </span>
+            <span class="hryvinskyi-branding-credentials__value">
+                <?= $block->escapeHtml($demoPassword) ?>
+            </span>
+        </div>
+        <button type="button"
+                class="hryvinskyi-branding-credentials__btn"
+                id="hryvinskyi-fill-credentials">
+            <?= $block->escapeHtml(__('Click to Auto-Fill')) ?>
+        </button>
+    </div>
+    <?php
+    $usernameValue = json_encode($demoLogin);
+    $passwordValue = json_encode($demoPassword);
+    $js = <<<JS
+(function () {
+    'use strict';
+
+    const btn = document.getElementById('hryvinskyi-fill-credentials');
+    if (!btn) {
+        return;
+    }
+
+    btn.addEventListener('click', function () {
+        const usernameField = document.getElementById('username');
+        const passwordField = document.getElementById('login');
+
+        if (usernameField) {
+            usernameField.value = {$usernameValue};
+            usernameField.dispatchEvent(new Event('input', {bubbles: true}));
+            usernameField.dispatchEvent(new Event('change', {bubbles: true}));
+        }
+
+        if (passwordField) {
+            passwordField.value = {$passwordValue};
+            passwordField.dispatchEvent(new Event('input', {bubbles: true}));
+            passwordField.dispatchEvent(new Event('change', {bubbles: true}));
+        }
+    });
+})();
+JS;
+    echo $secureRenderer->renderTag('script', [], $js, false);
+    ?>
+<?php endif; ?>
+
+<?php if ($viewModel->isAdditionalTextEnabled()): ?>
+    <div class="hryvinskyi-branding-text">
+        <p class="hryvinskyi-branding-text__content">
+            <?= /* @noEscape */ $viewModel->getAdditionalText() ?>
+        </p>
+    </div>
+<?php endif; ?>

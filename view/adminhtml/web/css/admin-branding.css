@@ -1,0 +1,139 @@
+/*
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+
+/* =============================================
+   Demo Credentials Box
+   ============================================= */
+
+.hryvinskyi-branding-credentials {
+    width: 288px;
+    margin-top: 20px;
+    padding: 16px;
+    background: #fff1ad;
+    border: 2px solid #eb5202;
+    border-radius: 4px;
+    text-align: left;
+    box-sizing: border-box;
+}
+
+.hryvinskyi-branding-credentials__title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #4a3f39;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e3e3e3;
+}
+
+.hryvinskyi-branding-credentials__row {
+    margin-bottom: 6px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.hryvinskyi-branding-credentials__label {
+    font-weight: 600;
+    color: #4a3f39;
+}
+
+.hryvinskyi-branding-credentials__value {
+    color: #007dbd;
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    font-weight: 600;
+    user-select: all;
+}
+
+.hryvinskyi-branding-credentials__btn {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    padding: 7px 12px;
+    background: transparent;
+    color: #eb5202;
+    border: 1px solid #eb5202;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.hryvinskyi-branding-credentials__btn:hover {
+    background: #eb5202;
+    color: #ffffff;
+}
+
+.hryvinskyi-branding-credentials__btn:focus,
+.hryvinskyi-branding-credentials__btn:focus-visible {
+    background: transparent;
+    color: #eb5202;
+    border-color: #eb5202;
+    outline: 2px solid #eb5202;
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+.hryvinskyi-branding-credentials__btn:active {
+    background: #4a3f39;
+    border-color: #4a3f39;
+    color: #ffffff;
+}
+
+/* =============================================
+   Additional Text
+   ============================================= */
+
+.hryvinskyi-branding-text {
+    width: 288px;
+    margin-top: 20px;
+}
+
+.hryvinskyi-branding-text__content {
+    margin: 0;
+    color: #666666;
+    font-size: 12px;
+    line-height: 1.5;
+    border-top: 1px solid #e3e3e3;
+    padding-top: 15px;
+}
+
+.hryvinskyi-branding-text__content a {
+    color: #007dbd;
+    text-decoration: none;
+}
+
+.hryvinskyi-branding-text__content a:hover {
+    color: #eb5202;
+    text-decoration: underline;
+}
+
+/* =============================================
+   Menu Logo
+   ============================================= */
+
+.menu-wrapper .logo .logo-img {
+    height: auto !important;
+    max-height: 41px;
+    width: auto;
+}
+
+/* =============================================
+   Login Page Logo
+   ============================================= */
+
+.adminhtml-auth-login .login-header,
+.adminhtml-auth-forgotpassword .login-header {
+    text-align: center;
+}
+
+.adminhtml-auth-login .login-header .logo-img,
+.adminhtml-auth-forgotpassword .login-header .logo-img {
+    max-width: 288px;
+    max-height: 100px;
+    height: auto;
+    width: auto;
+}
